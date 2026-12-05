@@ -491,7 +491,7 @@
   <details class="note">
     <summary><strong>O danych</strong> <span>— tylko oferty w abonamencie · źródło: JustWatch</span></summary>
     <div class="note-body">
-    <strong>Skąd te dane:</strong> lista pobrana bezpośrednio z bazy JustWatch (API katalogowe) dla filmów i seriali z lat 1940&ndash;2026 dostępnych w Polsce w ramach abonamentu (nie licząc wypożyczeń/zakupów cyfrowych) na Netflix, Prime Video, HBO Max, Canal+ Online i SkyShowtime &mdash; to wszystkie tytuły spełniające ten warunek, nie wybrany podzbiór. Rok, kraj produkcji i ocena IMDb pochodzą z tej samej bazy (dla seriali rok oznacza premierę pierwszego sezonu; ocena jest nieznana dla 800 tytułów, kraj dla 94). <strong>Tytuły są klikalne</strong> &mdash; prowadzą bezpośrednio na stronę danego tytułu na Filmwebie (opis, obsada, oceny widzów), a gdy nie udało się automatycznie dopasować tytułu do Filmweba &mdash; do wyszukiwania tego tytułu na Filmwebie. Na której platformie dany tytuł jest dostępny, widać od razu w kolumnie "Platformy".
+    <strong>Skąd te dane:</strong> lista pobrana bezpośrednio z bazy JustWatch (API katalogowe) dla filmów i seriali z lat 1940&ndash;2026 dostępnych w Polsce w ramach abonamentu (nie licząc wypożyczeń/zakupów cyfrowych) na Netflix, Prime Video, HBO Max, Canal+ Online i SkyShowtime &mdash; to wszystkie tytuły spełniające ten warunek, nie wybrany podzbiór. Rok, kraj produkcji i ocena IMDb pochodzą z tej samej bazy (dla seriali rok oznacza premierę pierwszego sezonu; ocena jest nieznana dla <span id="statNoRating">800</span> tytułów, kraj dla <span id="statNoCountry">94</span>). <strong>Tytuły są klikalne</strong> &mdash; prowadzą bezpośrednio na stronę danego tytułu na Filmwebie (opis, obsada, oceny widzów), a gdy nie udało się automatycznie dopasować tytułu do Filmweba &mdash; do wyszukiwania tego tytułu na Filmwebie. Na której platformie dany tytuł jest dostępny, widać od razu w kolumnie "Platformy".
     </div>
   </details>
 
@@ -763,6 +763,8 @@ window.addEventListener("resize", fill);
 document.getElementById("statTotal").textContent = DATA.length;
 document.getElementById("statSeries").textContent = DATA.filter(r=>r.typ==="serial").length;
 document.getElementById("statRated").textContent = DATA.filter(r=>r.r!==null && r.r!==undefined).length;
+document.getElementById("statNoRating").textContent = DATA.filter(r=>r.r===null || r.r===undefined).length;
+document.getElementById("statNoCountry").textContent = DATA.filter(r=>!r.c).length;
 
 render();
 }catch(err){
