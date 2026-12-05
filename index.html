@@ -248,6 +248,8 @@
   .chip.plat[data-plat="Canal+"][aria-pressed="true"]{background:var(--tag-cnp);color:var(--tag-ink);border-color:var(--tag-cnp)}
   .chip.plat[data-plat="SkyShowtime"][aria-pressed="true"]{background:var(--tag-sst);color:var(--tag-ink);border-color:var(--tag-sst)}
 
+  .selects{display:flex;gap:12px;min-width:0}
+  .selects select{max-width:230px;min-width:0}
   #countrySel,
   #genreSel{
     font-family:"JetBrains Mono",monospace;
@@ -420,8 +422,9 @@
     }
     .chip-group::-webkit-scrollbar{display:none}
     .chip-group .chip{flex:0 0 auto}
+    .selects{width:100%;gap:8px}
     #countrySel,
-    #genreSel{width:100%}
+    #genreSel{flex:1 1 0;width:0;min-width:0}
   }
 
   /* Safety net: no single element should ever be able to force the whole
@@ -518,12 +521,14 @@
       <button class="chip dec" data-dec="2020-2029" aria-pressed="false">Lata 20.</button>
     </div>
     <button class="chip" id="ratedOnly" aria-pressed="false">Tylko z oceną</button>
+    <div class="selects">
     <select id="countrySel" aria-label="Filtruj wg kraju">
       <option value="all">Wszystkie kraje</option>
     </select>
     <select id="genreSel" aria-label="Filtruj wg gatunku">
       <option value="all">Wszystkie gatunki</option>
     </select>
+    </div>
     <button class="chip clear" id="clearFilters" type="button" hidden>Wyczyść filtry</button>
   </div>
 
