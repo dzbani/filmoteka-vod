@@ -209,6 +209,8 @@
     transition:transform .1s ease;
   }
   .chip:hover{transform:translateY(-1px)}
+  .chip[hidden]{display:none}
+  .chip.clear{border-color:var(--accent);color:var(--accent)}
   .chip[aria-pressed="true"]{
     background:var(--ink);
     color:var(--bg);
@@ -488,6 +490,7 @@
     <select id="countrySel" aria-label="Filtruj wg kraju">
       <option value="all">Wszystkie kraje</option>
     </select>
+    <button class="chip clear" id="clearFilters" type="button" hidden>Wyczyść filtry</button>
   </div>
 
   <p class="count-line" id="countLine"></p>
@@ -705,7 +708,25 @@ function render(){
   fill();
   document.getElementById("empty").style.display = filtered.length ? "none":"block";
   document.getElementById("countLine").textContent = `Pokazano ${filtered.length} z ${DATA.length} tytułów`;
+  clearBtn.hidden = !hasActiveFilters();
 }
+
+const clearBtn = document.getElementById("clearFilters");
+function hasActiveFilters(){
+  return !!(state.q || state.plats.size || state.dec !== "all" || state.ratedOnly || state.typ !== "all" || state.country !== "all");
+}
+clearBtn.addEventListener("click", ()=>{
+  state.q = ""; state.plats.clear(); state.dec = "all"; state.ratedOnly = false; state.typ = "all"; state.country = "all";
+  clearTimeout(searchTimer);
+  const searchEl = document.getElementById("search");
+  searchEl.value = "";
+  document.querySelectorAll(".chip.plat").forEach(c=>c.setAttribute("aria-pressed","false"));
+  document.querySelectorAll(".chip.type").forEach(c=>c.setAttribute("aria-pressed", c.dataset.typ === "all" ? "true":"false"));
+  document.querySelectorAll(".chip.dec").forEach(c=>c.setAttribute("aria-pressed", c.dataset.dec === "all" ? "true":"false"));
+  document.getElementById("ratedOnly").setAttribute("aria-pressed","false");
+  countrySelEl.value = "all";
+  render();
+});
 
 window.addEventListener("scroll", fill, {passive:true});
 window.addEventListener("resize", fill);
