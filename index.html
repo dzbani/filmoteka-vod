@@ -173,6 +173,27 @@
     margin-bottom:22px;
   }
   .note strong{color:var(--ink)}
+  details.note{padding:0}
+  details.note summary{
+    cursor:pointer;
+    list-style:none;
+    padding:10px 16px;
+    display:flex;
+    gap:8px;
+    align-items:baseline;
+    flex-wrap:wrap;
+  }
+  details.note summary::-webkit-details-marker{display:none}
+  details.note summary::before{
+    content:"▸";
+    color:var(--accent);
+    transition:transform .15s ease;
+    display:inline-block;
+  }
+  details.note[open] summary::before{transform:rotate(90deg)}
+  details.note summary:hover{color:var(--ink)}
+  details.note summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+  details.note .note-body{padding:0 16px 12px}
 
   .controls{
     display:flex;
@@ -467,9 +488,12 @@
     </div>
   </header>
 
-  <div class="note">
+  <details class="note">
+    <summary><strong>O danych</strong> <span>— tylko oferty w abonamencie · źródło: JustWatch</span></summary>
+    <div class="note-body">
     <strong>Skąd te dane:</strong> lista pobrana bezpośrednio z bazy JustWatch (API katalogowe) dla filmów i seriali z lat 1940&ndash;2026 dostępnych w Polsce w ramach abonamentu (nie licząc wypożyczeń/zakupów cyfrowych) na Netflix, Prime Video, HBO Max, Canal+ Online i SkyShowtime &mdash; to wszystkie tytuły spełniające ten warunek, nie wybrany podzbiór. Rok, kraj produkcji i ocena IMDb pochodzą z tej samej bazy (dla seriali rok oznacza premierę pierwszego sezonu; ocena jest nieznana dla 800 tytułów, kraj dla 94). <strong>Tytuły są klikalne</strong> &mdash; prowadzą bezpośrednio na stronę danego tytułu na Filmwebie (opis, obsada, oceny widzów), a gdy nie udało się automatycznie dopasować tytułu do Filmweba &mdash; do wyszukiwania tego tytułu na Filmwebie. Na której platformie dany tytuł jest dostępny, widać od razu w kolumnie "Platformy".
-  </div>
+    </div>
+  </details>
 
   <div class="controls">
     <input id="search" type="search" placeholder="Szukaj tytułu…" autocomplete="off">
