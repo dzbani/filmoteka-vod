@@ -601,7 +601,9 @@ const countrySelEl = document.getElementById("countrySel");
   known.forEach(k=>{
     const opt = document.createElement("option");
     opt.value = k;
-    opt.textContent = `${k} (${counts.get(k)})`;
+    const lbl = k.length > 30 ? k.slice(0,29).trimEnd() + "…" : k;
+    opt.textContent = `${lbl} (${counts.get(k)})`;
+    opt.title = k;
     countrySelEl.appendChild(opt);
   });
   if(counts.has("Nieznany")){
